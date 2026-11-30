@@ -55,7 +55,7 @@
     "angular-eslint": "~22.8.0",
     "concurrently": "^10.0.7",
     "eslint": "~10.15.0",
-    "eslint-config-prettier": "10.1.8",
+    "eslint-config-prettier": "10.1.9",
     "jest": "^30.5.2",
     "jest-environment-jsdom": "^30.5.2",
     "jest-environment-node": "^30.5.2",
