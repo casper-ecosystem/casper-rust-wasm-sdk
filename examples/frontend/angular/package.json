@@ -22,7 +22,7 @@
     "@angular/compiler": "~22.3.0",
     "@angular/core": "~22.3.0",
     "@angular/forms": "~22.3.0",
-    "@angular/platform-browser": "~22.3.0",
+    "@angular/platform-browser": "~22.3.2",
     "@angular/router": "~22.3.0",
     "casper-rust-wasm-sdk": "file:../../../pkg",
     "highlight.js": "^11.12.0",
