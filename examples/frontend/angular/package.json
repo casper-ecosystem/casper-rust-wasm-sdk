@@ -39,10 +39,10 @@
     "@angular/compiler-cli": "~22.3.0",
     "@angular/language-service": "~22.3.0",
     "@nx/angular": "^24.0.6",
-    "@nx/eslint-plugin": "24.0.6",
-    "@nx/jest": "24.0.6",
-    "@nx/js": "24.0.6",
-    "@nx/workspace": "24.1.0",
+    "@nx/eslint-plugin": "24.1.1",
+    "@nx/jest": "24.1.1",
+    "@nx/js": "24.1.1",
+    "@nx/workspace": "24.1.1",
     "@schematics/angular": "~22.3.0",
     "@swc-node/register": "~1.12.1",
     "@swc/core": "~1.16.22",
@@ -54,20 +54,20 @@
     "@typescript-eslint/utils": "^8.72.2",
     "angular-eslint": "~22.8.0",
     "concurrently": "^10.0.7",
-    "eslint": "~10.15.0",
+    "eslint": "~10.16.0",
     "eslint-config-prettier": "10.1.9",
     "jest": "^30.5.2",
     "jest-environment-jsdom": "^30.5.2",
     "jest-environment-node": "^30.5.2",
     "jest-preset-angular": "~17.0.3",
     "jsonc-eslint-parser": "^3.3.0",
-    "nx": "24.0.6",
+    "nx": "24.1.1",
     "patch-package": "^8.0.1",
     "prettier": "^3.9.10",
     "ts-node": "~10.9.2",
     "typescript": "~6.0",
     "typescript-eslint": "^8.72.2",
-    "undici": "8.13.1",
+    "undici": "8.14.1",
     "vite": "^8.3.7"
   },
   "allowScripts": {
@@ -80,7 +80,6 @@
     "unrs-resolver": true
   },
   "overrides": {
-    "undici": "8.13.1",
     "nx": {
       "minimatch": "11.0.9"
     },
