@@ -43,3 +43,8 @@ wildcards = "allow"
 unknown-registry = "deny"
 unknown-git = "deny"
 allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+allow-git = [
+    "https://github.com/casper-network/casper-node",
+    "https://github.com/casper-ecosystem/casper-client-rs",
+    "https://github.com/gRoussac/casper-binary-port-client",
+]
