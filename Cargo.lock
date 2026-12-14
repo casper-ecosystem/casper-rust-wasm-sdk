@@ -761,7 +761,7 @@ dependencies = [
 [[package]]
 name = "casper-rust-wasm-sdk"
 version = "2.2.2"
-source = "git+https://github.com/casper-ecosystem/casper-rust-wasm-sdk?branch=dev#011a76021d55ad726a8bc1e13f1f10c4de3bb344"
+source = "git+https://github.com/casper-ecosystem/casper-rust-wasm-sdk?branch=dev#bef6e826604e2e4bfee941a44e25438c12698bba"
 dependencies = [
  "async-trait",
  "base16",
@@ -902,7 +902,7 @@ dependencies = [
 [[package]]
 name = "ceps-client"
 version = "1.0.1"
-source = "git+https://github.com/Interchouette-ITC/ceps-rust-ts-client?branch=dev#3600e6306c020438f91a2402b56978edb17969eb"
+source = "git+https://github.com/Interchouette-ITC/ceps-rust-ts-client?branch=dev#46f6df3864b12cb124d9364a6c6fc876279e19ad"
 dependencies = [
  "base64 0.23.1",
  "blake2 0.11.0",
@@ -6218,7 +6218,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
 dependencies = [
  "fastrand",
- "getrandom 0.4.4",
+ "getrandom 0.3.4",
  "once_cell",
  "rustix",
  "windows-sys 0.61.2",
