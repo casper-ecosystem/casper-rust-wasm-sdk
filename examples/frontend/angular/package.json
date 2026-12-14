@@ -13,8 +13,7 @@
     "serve:prod": "nx serve --configuration=production --host 0.0.0.0",
     "serve:docker": "nx serve --configuration=docker --host 0.0.0.0",
     "serve:docker-dev": "nx serve --configuration=docker-dev --host 0.0.0.0",
-    "audit:ci": "node scripts/npm-audit-ci.mjs",
-    "postinstall": "patch-package"
+    "audit:ci": "node scripts/npm-audit-ci.mjs"
   },
   "private": true,
   "dependencies": {
@@ -22,8 +21,8 @@
     "@angular/compiler": "~22.3.2",
     "@angular/core": "~22.3.0",
     "@angular/forms": "~22.3.3",
-    "@angular/platform-browser": "~22.3.0",
-    "@angular/router": "~22.3.3",
+    "@angular/platform-browser": "~22.3.3",
+    "@angular/router": "~22.3.0",
     "casper-rust-wasm-sdk": "file:../../../pkg",
     "highlight.js": "^11.12.0",
     "promise-worker": "^2.0.1",
@@ -62,7 +61,6 @@
     "jest-preset-angular": "~17.0.3",
     "jsonc-eslint-parser": "^3.3.0",
     "nx": "24.1.1",
-    "patch-package": "^8.0.1",
     "prettier": "^3.9.10",
     "ts-node": "~10.9.2",
     "typescript": "~6.0",

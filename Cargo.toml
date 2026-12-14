@@ -118,7 +118,8 @@ doc = false
 lto = true
 codegen-units = 1
 opt-level = "s"
-strip = true
+# Keep Wasm custom sections such as `target_features` for wasm-bindgen.
+strip = "debuginfo"
 panic = "abort"
 
 # SSE (and current rustc) emit bulk-memory / saturating trunc ops. Prefer
