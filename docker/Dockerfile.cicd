@@ -15,6 +15,7 @@ RUN apt-get update \
 
 WORKDIR /work
 COPY Cargo.toml Cargo.lock ./
+COPY .cargo/config.toml ./.cargo/config.toml
 COPY src ./src
 COPY mcp ./mcp
 COPY examples/desktop/casperatatui ./examples/desktop/casperatatui
