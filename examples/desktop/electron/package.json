@@ -11,7 +11,7 @@
   "author": "",
   "license": "ISC",
   "devDependencies": {
-    "electron": "^45.7.0",
+    "electron": "^45.8.2",
     "electron-builder": "^26.18.1",
     "electron-updater": "^6.8.12"
   },
@@ -59,9 +59,11 @@
     ]
   },
   "dependencies": {
-    "ws": "^8.23.2"
+    "ws": "^8.23.4"
   },
-  "overrides": {},
+  "overrides": {
+    "tar": "8.1.10"
+  },
   "allowScripts": {
     "electron": true,
     "electron-winstaller": true
