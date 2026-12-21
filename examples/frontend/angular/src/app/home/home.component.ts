@@ -32,6 +32,7 @@ import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { ErrorService } from '@util/error';
 import { StorageService } from '@util/storage';
 import { BinaryService } from '@util-binary';
+import { AnalyticsService } from '../analytics.service';
 
 const imports = [
   CommonModule,
@@ -65,6 +66,7 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   private wasm!: Uint8Array | undefined;
   private stateSubscription!: Subscription;
   private bootstrapGeneration = 0;
+  private chainName?: string;
 
   constructor(
     @Inject(SDK_TOKEN) private readonly sdk: SDK,
@@ -77,6 +79,7 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
     private readonly formService: FormService,
     private readonly errorService: ErrorService,
     private readonly storageService: StorageService,
+    private readonly analytics: AnalyticsService,
   ) {
     this.setStateSubscription();
   }
@@ -104,6 +107,14 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
       .getState()
       .subscribe((state: State) => {
         state.action && (this.action = state.action);
+        if (state.chain_name) {
+          if (this.chainName && this.chainName !== state.chain_name) {
+            this.analytics.track('network_select', {
+              chain_name: state.chain_name,
+            });
+          }
+          this.chainName = state.chain_name;
+        }
       });
   }
 
@@ -166,19 +177,28 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
     this.storageService.setState({
       action,
     });
+    this.analytics.track('action_select', { action });
   }
 
   public async submitAction(action: string) {
     await this.cleanResult();
     const exec = true;
+    this.analytics.track('action_submit', { action });
     if (this.form.disabled || this.form.valid) {
-      await this.handleAction(action, exec);
+      const failed = await this.runTrackedAction(action, exec);
+      this.analytics.track(failed ? 'action_error' : 'action_success', {
+        action,
+      });
       return;
     }
     this.errorService.setError('form is invalid');
+    this.analytics.track('action_error', { action });
   }
 
   async walletSign(_$event: Event, action: string) {
+    this.analytics.track('wallet_sign', {
+      kind: action === 'sign_transaction' ? 'transaction' : 'deploy',
+    });
     if (action === 'sign_transaction') {
       await this.clientService.wallet_sign_transaction();
       return;
@@ -211,7 +231,29 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   async onWasmSelected(wasm: Uint8Array) {
-    wasm && (this.wasm = wasm);
+    if (!wasm) {
+      return;
+    }
+    this.wasm = wasm;
+    this.analytics.track('wasm_file_load');
+  }
+
+  private async runTrackedAction(
+    action: string,
+    exec: boolean,
+  ): Promise<boolean> {
+    let failed = false;
+    const sub = this.errorService.getError().subscribe((error) => {
+      if (error) {
+        failed = true;
+      }
+    });
+    try {
+      await this.handleAction(action, exec);
+    } finally {
+      sub.unsubscribe();
+    }
+    return failed;
   }
 
   private async cleanResult() {
