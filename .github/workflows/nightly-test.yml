@@ -45,8 +45,7 @@ jobs:
 
       - name: Start Casper NCTL Service
         run: |
-          # Hub :dev — compose pins BRANCH_NODE=v2.2.2 (same as :2.2) until
-          # casper-node branch dev advances past package 2.2.0; matches SDK types pin.
+          # Release line: NCTL :2.2 tracks node tag v2.2.4.
           docker run -d \
             --name casper-nctl \
             -p 11101-11105:11101-11105 \
@@ -56,7 +55,7 @@ jobs:
             -p 28101-28105:28101-28105 \
             -v $PWD/assets/users:/app/casper-nctl/assets/net-1/users/ \
             -v $PWD/assets/faucet:/app/casper-nctl/assets/net-1/faucet/ \
-            interchouette/casper-nctl-2-docker:dev
+            interchouette/casper-nctl-2-docker:2.2
 
       - name: Wait for the service to be ready
         run: |

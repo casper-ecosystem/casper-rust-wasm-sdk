@@ -3,12 +3,12 @@ name: ci-angular-example
 
 on:
   push:
-    branches: [dev, "feat*", "fix*", "chore*", "release-*"]
+    branches: [dev, "2.2.4", "feat*", "fix*", "chore*", "release-*"]
     paths:
       - "examples/frontend/angular/**"
       - ".github/workflows/ci-angular-example.yml"
   pull_request:
-    branches: [dev, "feat*", "fix*", "chore*", "release-*"]
+    branches: [dev, "2.2.4", "feat*", "fix*", "chore*", "release-*"]
     paths:
       - "examples/frontend/angular/**"
       - ".github/workflows/ci-angular-example.yml"

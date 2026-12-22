@@ -15,7 +15,7 @@ resolver = "2"
 
 [package]
 name = "casper-rust-wasm-sdk"
-version = "2.2.2"
+version = "2.2.4"
 edition = "2021"
 description = "Casper Rust Wasm Web SDK"
 repository = "https://github.com/casper-ecosystem/casper-rust-wasm-sdk"
@@ -66,7 +66,7 @@ SSE = ["watcher"]
 helpers = []
 
 [dependencies]
-casper-types = { version = "7.1.1", default-features = false, features = [
+casper-types = { version = "8.0.0", default-features = false, features = [
   "datasize",
 ] }
 casper-client = { version = "5", default-features = false }
@@ -145,11 +145,7 @@ ctor = "1"
 dotenvy = "0.15.7"
 
 [patch.crates-io]
-casper-client = { version = "5", git = "https://github.com/casper-ecosystem/casper-client-rs", branch = "dev" }
-# NOT a normal `dev` pin: casper-node's own `dev` branch still declares version
-# "2.2.0" (https://github.com/casper-network/casper-node/blob/dev/node/Cargo.toml#L3),
-# so we track release tag v2.2.2 until that line (and crates) move forward. Then
-# switch these back to `branch = "dev"` (and casper_2.2.2 → matching access branch).
-casper-types = { git = "https://github.com/casper-network/casper-node", tag = "v2.2.2" }
-casper-binary-port = { git = "https://github.com/casper-network/casper-node", tag = "v2.2.2" }
-casper-binary-port-access = { git = "https://github.com/gRoussac/casper-binary-port-client", branch = "casper_2.2.2" }
+casper-client = { version = "5", git = "https://github.com/gRoussac/casper-client-rs", branch = "v2.2.4" }
+casper-types = { git = "https://github.com/casper-network/casper-node", tag = "v2.2.4" }
+casper-binary-port = { git = "https://github.com/casper-network/casper-node", tag = "v2.2.4" }
+casper-binary-port-access = { git = "https://github.com/gRoussac/casper-binary-port-client", branch = "casper_2.2.4" }

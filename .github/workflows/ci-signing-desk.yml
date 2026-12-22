@@ -3,12 +3,12 @@ name: ci-signing-desk
 
 on:
   push:
-    branches: [dev, "feat*", "release-*"]
+    branches: [dev, "2.2.4", "feat*", "release-*"]
     paths:
       - "examples/desktop/tauri/**"
       - ".github/workflows/ci-signing-desk.yml"
   pull_request:
-    branches: [dev, "feat*", "release-*"]
+    branches: [dev, "2.2.4", "feat*", "release-*"]
     paths:
       - "examples/desktop/tauri/**"
       - ".github/workflows/ci-signing-desk.yml"

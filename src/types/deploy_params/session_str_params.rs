@@ -358,7 +358,8 @@ mod tests {
 
         let session_params = SessionStrParams::default();
         let mut args = RuntimeArgs::new();
-        args.insert_cl_value("message", CLValue::from_t("hi".to_string()).unwrap());
+        args.insert_cl_value("message", CLValue::from_t("hi".to_string()).unwrap())
+            .unwrap();
         session_params.set_session_args(&args);
 
         let json = session_params.session_args_json().unwrap();
