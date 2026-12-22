@@ -1526,7 +1526,7 @@ export class RuntimeArgs {
      */
     insertSimple(arg: string): void;
     /**
-     * Insert a named [`CLValue`].
+     * Insert a named [`CLValue`]. Rejects duplicate names (types 8.0.0).
      */
     insert(name: string, value: CLValue): void;
     constructor();

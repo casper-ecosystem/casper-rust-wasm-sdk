@@ -1,14 +1,14 @@
-# Python bindings: offline unit + NCTL integration (Hub :dev).
+# Python bindings: offline unit + NCTL integration (Hub :2.2).
 name: python-bindings
 
 on:
   push:
-    branches: [dev, "feat*", "release-*"]
+    branches: [dev, "2.2.4", "feat*", "release-*"]
     paths:
       - "python/**"
       - ".github/workflows/python-bindings.yml"
   pull_request:
-    branches: [dev, "feat*", "release-*"]
+    branches: [dev, "2.2.4", "feat*", "release-*"]
     paths:
       - "python/**"
       - ".github/workflows/python-bindings.yml"
@@ -81,7 +81,7 @@ jobs:
       - name: Start Casper NCTL
         run: |
           mkdir -p assets/users assets/faucet
-          # Hub :dev - same pin story as ci-test (BRANCH_NODE=v2.2.2 until node/dev advances).
+          # Release line: NCTL :2.2 tracks node tag v2.2.4.
           docker run -d \
             --name casper-nctl \
             -p 11101-11105:11101-11105 \
@@ -91,7 +91,7 @@ jobs:
             -p 28101-28105:28101-28105 \
             -v $PWD/assets/users:/app/casper-nctl/assets/net-1/users/ \
             -v $PWD/assets/faucet:/app/casper-nctl/assets/net-1/faucet/ \
-            interchouette/casper-nctl-2-docker:dev
+            interchouette/casper-nctl-2-docker:2.2
 
       - name: Wait for RPC and SSE
         run: |

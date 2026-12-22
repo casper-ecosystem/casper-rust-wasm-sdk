@@ -18,18 +18,19 @@ path = "src/lib.rs"
 
 [features]
 default = []
-ceps = ["dep:ceps-client"]
+# Declared so cfg(feature = "ceps") stays valid. ceps-client requires casper-types 7.x.
+ceps = []
 
 [dependencies]
 anyhow = "1"
-casper-rust-wasm-sdk = { git = "https://github.com/casper-ecosystem/casper-rust-wasm-sdk", branch = "dev", default-features = false, features = [
+casper-rust-wasm-sdk = { path = "../../..", default-features = false, features = [
   "transaction",
   "contract",
   "helpers",
   "watcher",
   "SSE",
 ] }
-ceps-client = { git = "https://github.com/Interchouette-ITC/ceps-rust-ts-client", branch = "dev", optional = true }
+# ceps-client = { git = "https://github.com/Interchouette-ITC/ceps-rust-ts-client", branch = "dev", optional = true }
 clap = { version = "4", features = ["derive", "env"] }
 crossterm = "0.29"
 ctrlc = "3"
@@ -39,10 +40,10 @@ serde_json = "1"
 tokio = { version = "1", features = ["macros", "rt-multi-thread", "time"] }
 tokio-util = { version = "0.7", features = ["codec"] }
 
-[[example]]
-name = "smoke_ceps_query"
-required-features = ["ceps"]
-
-[[example]]
-name = "smoke_ceps_install"
-required-features = ["ceps"]
+# [[example]]
+# name = "smoke_ceps_query"
+# required-features = ["ceps"]
+#
+# [[example]]
+# name = "smoke_ceps_install"
+# required-features = ["ceps"]

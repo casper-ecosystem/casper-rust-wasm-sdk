@@ -93,7 +93,7 @@ make python-test-nctl  # live node: reads, query_balance, put + wait
 | Unit | `tests/test_unit_offline.py` (+ Rust `params` tests) | no |
 | Integration | `tests/test_nctl_integration.py` (`-m nctl`) | yes |
 
-The `python-bindings` workflow runs both: unit offline, then NCTL via Hub image `interchouette/casper-nctl-2-docker:dev`. Keys match tip `ci-test` / e2e: `SECRET_KEY_USER_1` from `assets/users/user-1/secret_key.pem` (local make may set `CASPER_SECRET_KEY_PEM_FILE` instead).
+The `python-bindings` workflow runs both: unit offline, then NCTL via Hub image `interchouette/casper-nctl-2-docker:2.2`. Keys match tip `ci-test` / e2e: `SECRET_KEY_USER_1` from `assets/users/user-1/secret_key.pem` (local make may set `CASPER_SECRET_KEY_PEM_FILE` instead).
 
 NCTL cases (`pytest -v`):
 

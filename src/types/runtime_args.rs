@@ -34,8 +34,14 @@ impl RuntimeArgs {
             .map_err(|err| Box::new(SdkError::from(err)))
     }
 
-    pub fn insert_cl_value(&mut self, name: &str, value: CLValue) {
-        self.0.insert_cl_value(name, _CLValue::from(value));
+    pub fn insert_cl_value(&mut self, name: &str, value: CLValue) -> Result<(), Box<SdkError>> {
+        self.0
+            .insert_cl_value(name, _CLValue::from(value))
+            .map_err(|err| {
+                Box::new(SdkError::InvalidCLValue(format!(
+                    "RuntimeArgs::insert_cl_value({name}): {err}"
+                )))
+            })
     }
 
     pub fn insert_simple(&mut self, arg: &str) -> Result<(), Box<SdkError>> {
@@ -73,10 +79,11 @@ impl RuntimeArgs {
         RuntimeArgs(_RuntimeArgs::new())
     }
 
-    /// Insert a named [`CLValue`].
+    /// Insert a named [`CLValue`]. Rejects duplicate names (types 8.0.0).
     #[cfg(all(feature = "js", target_arch = "wasm32"))]
-    pub fn insert(&mut self, name: &str, value: &CLValue) {
-        self.insert_cl_value(name, value.clone());
+    pub fn insert(&mut self, name: &str, value: &CLValue) -> Result<(), JsError> {
+        self.insert_cl_value(name, value.clone())
+            .map_err(|err| JsError::new(&err.to_string()))
     }
 
     /// Insert a CLI-style simple arg (`name:Type='value'`).
@@ -142,8 +149,10 @@ mod tests {
     #[test]
     fn to_session_args_json_matches_bytearray_shape() {
         let mut args = RuntimeArgs::new();
-        args.insert_cl_value("message", CLValue::from_t("hi".to_string()).unwrap());
-        args.insert_cl_value("flag", CLValue::from_t(true).unwrap());
+        args.insert_cl_value("message", CLValue::from_t("hi".to_string()).unwrap())
+            .unwrap();
+        args.insert_cl_value("flag", CLValue::from_t(true).unwrap())
+            .unwrap();
 
         let json = args.to_session_args_json_string().unwrap();
         let parsed: Vec<serde_json::Value> = serde_json::from_str(&json).unwrap();

@@ -615,8 +615,10 @@ mod tests {
 
         let transaction_params = TransactionStrParams::default();
         let mut args = RuntimeArgs::new();
-        args.insert_cl_value("message", CLValue::from_t("hi".to_string()).unwrap());
-        args.insert_cl_value("count", CLValue::from_t(7u64).unwrap());
+        args.insert_cl_value("message", CLValue::from_t("hi".to_string()).unwrap())
+            .unwrap();
+        args.insert_cl_value("count", CLValue::from_t(7u64).unwrap())
+            .unwrap();
         transaction_params.set_session_args(&args);
 
         let json = transaction_params.session_args_json().unwrap();

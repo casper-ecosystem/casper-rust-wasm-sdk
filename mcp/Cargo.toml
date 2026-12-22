@@ -1,6 +1,6 @@
 [package]
 name = "casper-rust-wasm-sdk-mcp"
-version = "2.2.2"
+version = "2.2.4"
 edition = "2021"
 rust-version = "1.88"
 license = "Apache-2.0"
@@ -47,7 +47,7 @@ axum = { version = "0.8", default-features = false, features = [
   "json",
 ] }
 casper-rust-wasm-sdk = { path = "..", default-features = false }
-casper-types = { version = "7.1.1", default-features = false, features = [
+casper-types = { version = "8.0.0", default-features = false, features = [
   "datasize",
 ] }
 clap = { version = "4", features = ["derive", "env"] }

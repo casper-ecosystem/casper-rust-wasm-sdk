@@ -71,7 +71,7 @@ jobs:
           SHORT=$(git rev-parse --short "$SHA")
           NOTES="Nightly-green tip of \`dev\` @ \`${SHORT}\` (\`${SHA}\`).
 
-          Overwritten on each successful [nightly-test](https://github.com/${{ github.repository }}/actions/workflows/nightly-test.yml). Not Latest - that remains the node-aligned semver release (e.g. v2.2.2).
+          Overwritten on each successful [nightly-test](https://github.com/${{ github.repository }}/actions/workflows/nightly-test.yml). Not Latest - that remains the node-aligned semver release (e.g. v2.2.4).
 
           ## Desktop / MCP / Casperatatui / Signing Desk assets
           - \`Casper.Webclient.dev-preview.exe\`
