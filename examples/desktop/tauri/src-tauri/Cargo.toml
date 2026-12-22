@@ -20,13 +20,13 @@ tauri-build = { version = "2", features = [] }
 
 [dependencies]
 anyhow = "1"
-casper-rust-wasm-sdk = { git = "https://github.com/casper-ecosystem/casper-rust-wasm-sdk", branch = "dev", default-features = false, features = [
+casper-rust-wasm-sdk = { path = "../../../..", default-features = false, features = [
   "transaction",
   "helpers",
   "watcher",
   "SSE",
 ] }
-casper-types = { version = "7.1.1", default-features = false, features = [
+casper-types = { version = "8.0.0", default-features = false, features = [
   "std",
 ] }
 hex = "0.4"

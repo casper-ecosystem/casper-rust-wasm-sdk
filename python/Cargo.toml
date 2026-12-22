@@ -20,7 +20,7 @@ casper-rust-wasm-sdk = { path = "..", default-features = false, features = [
   "contract",
   "watcher",
 ] }
-casper-types = { version = "7.1.1", default-features = false }
+casper-types = { version = "8.0.0", default-features = false }
 pyo3 = { version = "0.30", features = ["extension-module"] }
 serde = { version = "1", default-features = false, features = ["derive"] }
 serde_json = "1"
@@ -28,10 +28,10 @@ tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
 
 # Same pins as repo root (this crate is not a root workspace member).
 [patch.crates-io]
-casper-client = { version = "5", git = "https://github.com/casper-ecosystem/casper-client-rs", branch = "dev" }
-casper-types = { git = "https://github.com/casper-network/casper-node", tag = "v2.2.2" }
-casper-binary-port = { git = "https://github.com/casper-network/casper-node", tag = "v2.2.2" }
-casper-binary-port-access = { git = "https://github.com/gRoussac/casper-binary-port-client", branch = "casper_2.2.2" }
+casper-client = { version = "5", git = "https://github.com/gRoussac/casper-client-rs", branch = "casper_2.2.4" }
+casper-types = { git = "https://github.com/casper-network/casper-node", branch = "dev" }
+casper-binary-port = { git = "https://github.com/casper-network/casper-node", branch = "dev" }
+casper-binary-port-access = { git = "https://github.com/gRoussac/casper-binary-port-client", branch = "dev" }
 
 [package.metadata.maturin]
 name = "casper_rust_wasm_sdk_py"

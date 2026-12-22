@@ -20,6 +20,7 @@ impl ByteCode {
             _ByteCodeKind::Empty => "Empty".to_string(),
             _ByteCodeKind::V1CasperWasm => "V1CasperWasm".to_string(),
             _ByteCodeKind::V2CasperWasm => "V2CasperWasm".to_string(),
+            _ByteCodeKind::EvmOsaka => "EvmOsaka".to_string(),
         }
     }
 

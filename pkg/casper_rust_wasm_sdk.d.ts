@@ -1526,7 +1526,7 @@ export class RuntimeArgs {
      */
     insertSimple(arg: string): void;
     /**
-     * Insert a named [`CLValue`].
+     * Insert a named [`CLValue`]. Rejects duplicate names (types 8.0.0).
      */
     insert(name: string, value: CLValue): void;
     constructor();
@@ -2819,7 +2819,7 @@ export class Transaction {
     withTTL(ttl: string, secret_key?: string | null): Transaction;
     withTimestamp(timestamp: string, secret_key?: string | null): Transaction;
     withTransactionBytes(transaction_bytes: Bytes, is_install_upgrade?: boolean | null, secret_key?: string | null): Transaction;
-    readonly account_hash: AccountHash;
+    readonly account_hash: AccountHash | undefined;
     readonly additional_computation_factor: number;
     readonly approvals: any;
     readonly authorization_keys: any;
@@ -4716,7 +4716,7 @@ export interface InitOutput {
     readonly rawevent_parseAsTransactionProcessed: (a: number) => [number, number, number];
     readonly rawevent_payloadJson: (a: number, b: number, c: number) => [number, number, number, number];
     readonly recordid_new_js_alias: (a: number) => [number, number, number];
-    readonly runtimeargs_insert: (a: number, b: number, c: number, d: number) => void;
+    readonly runtimeargs_insert: (a: number, b: number, c: number, d: number) => [number, number];
     readonly runtimeargs_insertJsValue: (a: number, b: any) => [number, number];
     readonly runtimeargs_insertSimple: (a: number, b: number, c: number) => [number, number];
     readonly runtimeargs_new: () => number;
@@ -5083,15 +5083,14 @@ export interface InitOutput {
     readonly watcher_stop: (a: number) => void;
     readonly watcher_subscribe: (a: number, b: number, c: number) => [number, number];
     readonly watcher_unsubscribe: (a: number, b: number, c: number) => void;
-    readonly wasm_bindgen_97cd88202ee5e308___convert__closures_____invoke___js_sys_e92e36fe5f6125c9___Function_fn_wasm_bindgen_97cd88202ee5e308___JsValue_____wasm_bindgen_97cd88202ee5e308___sys__Undefined___js_sys_e92e36fe5f6125c9___Function_fn_wasm_bindgen_97cd88202ee5e308___JsValue_____wasm_bindgen_97cd88202ee5e308___sys__Undefined_______true_: (a: number, b: number, c: any, d: any) => void;
+    readonly wasm_bindgen_97cd88202ee5e308___convert__closures_____invoke___js_sys_ac471561a730d5c8___Function_fn_wasm_bindgen_97cd88202ee5e308___JsValue_____wasm_bindgen_97cd88202ee5e308___sys__Undefined___js_sys_ac471561a730d5c8___Function_fn_wasm_bindgen_97cd88202ee5e308___JsValue_____wasm_bindgen_97cd88202ee5e308___sys__Undefined_______true_: (a: number, b: number, c: any, d: any) => void;
     readonly wasm_bindgen_97cd88202ee5e308___convert__closures_____invoke___wasm_bindgen_97cd88202ee5e308___JsValue__core_ce05e33763ada8c7___result__Result_____wasm_bindgen_97cd88202ee5e308___JsError___true_: (a: number, b: number, c: any) => [number, number];
     readonly wasm_bindgen_97cd88202ee5e308___convert__closures_____invoke___wasm_bindgen_97cd88202ee5e308___JsValue______true_: (a: number, b: number, c: any) => void;
+    readonly wasm_bindgen_97cd88202ee5e308___convert__closures_____invoke___wasm_bindgen_97cd88202ee5e308___JsValue______true__1167: (a: number, b: number, c: any) => void;
+    readonly wasm_bindgen_97cd88202ee5e308___convert__closures_____invoke___wasm_bindgen_97cd88202ee5e308___JsValue______true__1168: (a: number, b: number, c: any) => void;
     readonly wasm_bindgen_97cd88202ee5e308___convert__closures_____invoke___wasm_bindgen_97cd88202ee5e308___JsValue______true__1_: (a: number, b: number, c: any) => void;
-    readonly wasm_bindgen_97cd88202ee5e308___convert__closures_____invoke___wasm_bindgen_97cd88202ee5e308___JsValue______true__1__1167: (a: number, b: number, c: any) => void;
-    readonly wasm_bindgen_97cd88202ee5e308___convert__closures_____invoke___wasm_bindgen_97cd88202ee5e308___JsValue______true__1__1168: (a: number, b: number, c: any) => void;
     readonly wasm_bindgen_97cd88202ee5e308___convert__closures_____invoke_______true_: (a: number, b: number) => void;
     readonly wasm_bindgen_97cd88202ee5e308___convert__closures_____invoke_______true__1_: (a: number, b: number) => void;
-    readonly wasm_bindgen_97cd88202ee5e308___convert__closures_____invoke_______true__2_: (a: number, b: number) => void;
     readonly __wbindgen_malloc: (a: number, b: number) => number;
     readonly __wbindgen_realloc: (a: number, b: number, c: number, d: number) => number;
     readonly __wbindgen_free: (a: number, b: number, c: number) => void;

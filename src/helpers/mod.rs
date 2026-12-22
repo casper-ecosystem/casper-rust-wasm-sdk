@@ -464,7 +464,8 @@ pub fn insert_js_value_arg(
             error: format!("{err:?}"),
         })?;
 
-        args.insert_cl_value(named_arg.name(), named_arg.cl_value().clone());
+        args.insert_cl_value(named_arg.name(), named_arg.cl_value().clone())
+            .map_err(|err| SdkError::InvalidCLValue(err.to_string()))?;
     } else if let Some(string_arg) = js_value_arg.as_string() {
         let simple_arg = string_arg;
         casper_client::cli::insert_arg(&simple_arg, args).map_err(|err| SdkError::CustomError {
@@ -495,8 +496,8 @@ pub(crate) fn insert_arg(args: &mut RuntimeArgs, new_arg: String) -> &RuntimeArg
     match serde_json::from_str::<JsonArg>(&new_arg) {
         Ok(json_arg) => {
             if let Ok(named_arg) = NamedArg::try_from(json_arg.clone()) {
-                // JSON args
-                args.insert_cl_value(named_arg.name(), named_arg.cl_value().clone());
+                // JSON args. Duplicate names fail on types 8; this helper keeps the void API.
+                let _ = args.insert_cl_value(named_arg.name(), named_arg.cl_value().clone());
             }
         }
         Err(_) => {
