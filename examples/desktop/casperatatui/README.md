@@ -25,7 +25,7 @@ make run-casperatatui-ceps
 cargo run -p casperatatui --features ceps -- --preset nctl
 ```
 
-Feature `ceps` pulls `ceps-client` from that repo (`branch = "dev"`). Default build stays green without it. SDK feature `js` stays off for both default and `ceps`.
+Feature `ceps` is off while `ceps-client` still requires `casper-types` 7. Default build stays green without it. SDK feature `js` stays off.
 
 Extra args: `CASPERATATUI_ARGS` or `TUI_ARGS` (e.g. `make run-tui TUI_ARGS='--preset testnet'`).
 

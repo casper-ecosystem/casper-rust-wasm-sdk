@@ -1526,7 +1526,7 @@ export class RuntimeArgs {
      */
     insertSimple(arg: string): void;
     /**
-     * Insert a named [`CLValue`].
+     * Insert a named [`CLValue`]. Rejects duplicate names (types 8.0.0).
      */
     insert(name: string, value: CLValue): void;
     constructor();
@@ -2819,7 +2819,7 @@ export class Transaction {
     withTTL(ttl: string, secret_key?: string | null): Transaction;
     withTimestamp(timestamp: string, secret_key?: string | null): Transaction;
     withTransactionBytes(transaction_bytes: Bytes, is_install_upgrade?: boolean | null, secret_key?: string | null): Transaction;
-    readonly account_hash: AccountHash;
+    readonly account_hash: AccountHash | undefined;
     readonly additional_computation_factor: number;
     readonly approvals: any;
     readonly authorization_keys: any;

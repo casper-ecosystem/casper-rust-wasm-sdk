@@ -1,13 +1,13 @@
 [package]
 name = "sdk_tests"
-version = "2.2.2"
+version = "2.2.4"
 edition = "2021"
 license = "Apache-2.0"
 
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
 [dependencies]
-casper-rust-wasm-sdk = { path = "../../../", version = "2.2.2", features = [
+casper-rust-wasm-sdk = { path = "../../../", version = "2.2.4", features = [
     "SSE",
 ] }
 tokio = { version = "1", features = ["full"] }

@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: Hub tag without leading v (e.g. 2.2.2). Empty uses Angular package.json version.
+        description: Hub tag without leading v (e.g. 2.2.4). Empty uses Angular package.json version.
         required: false
         type: string
       ref:

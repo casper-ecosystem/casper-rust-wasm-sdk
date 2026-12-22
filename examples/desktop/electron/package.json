@@ -1,6 +1,6 @@
 {
   "name": "casper-webclient",
-  "version": "2.2.2",
+  "version": "2.2.4",
   "description": "Casper Client Demo app",
   "main": "index.js",
   "scripts": {

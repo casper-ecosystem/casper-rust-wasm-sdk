@@ -1,6 +1,6 @@
 {
   "name": "casper-webclient",
-  "version": "2.2.2",
+  "version": "2.2.4",
   "license": "MIT",
   "scripts": {
     "build-proxy-conf": "node build-proxy-conf.js",
@@ -81,6 +81,8 @@
     "glob": "14.0.9",
     "minimatch": "11.0.19",
     "terser": "5.51.4",
-    "http-proxy-middleware": "4.2.2"
+    "http-proxy-middleware": "4.2.2",
+    "jsdom": "27.4.0",
+    "parse5": "8.1.1"
   }
 }

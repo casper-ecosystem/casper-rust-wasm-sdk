@@ -430,6 +430,7 @@ impl Transaction {
                     Err(_) => false, // Return false on error
                 }
             }
+            _Transaction::Evm(_) => false,
         }
     }
 
@@ -510,6 +511,7 @@ impl Transaction {
                     Err(_) => String::new(), // Return an empty string on error
                 }
             }
+            _Transaction::Evm(_) => String::new(),
         }
     }
 
@@ -539,6 +541,7 @@ impl Transaction {
         match initiator_addr {
             InitiatorAddr::PublicKey(public_key) => public_key.to_hex(),
             InitiatorAddr::AccountHash(hash) => hash.to_formatted_string(),
+            InitiatorAddr::Eoa(address) => address.to_hex_string(),
         }
     }
 
@@ -549,6 +552,9 @@ impl Transaction {
                 unimplemented!("pricing_mode not implemented in deploy!")
             }
             _Transaction::V1(transaction_v1) => transaction_v1.pricing_mode().clone().into(),
+            _Transaction::Evm(_) => {
+                unimplemented!("pricing_mode not implemented for evm!")
+            }
         }
     }
 
@@ -568,6 +574,7 @@ impl Transaction {
                     None
                 }
             }
+            _Transaction::Evm(_) => None,
         }
     }
 
@@ -580,6 +587,9 @@ impl Transaction {
             _Transaction::V1(transaction_v1) => transaction_v1
                 .pricing_mode()
                 .additional_computation_factor(),
+            _Transaction::Evm(_) => {
+                unimplemented!("additional_computation_factor not implemented for evm!")
+            }
         }
     }
 
@@ -593,6 +603,7 @@ impl Transaction {
                 _PricingMode::Prepaid { receipt } => (*receipt).into(),
                 _ => Digest::default(),
             },
+            _Transaction::Evm(_) => Digest::default(),
         }
     }
 
@@ -603,13 +614,14 @@ impl Transaction {
                 .gas_price_tolerance()
                 .unwrap_or(DEFAULT_GAS_PRICE_TOLERANCE),
             _Transaction::V1(transaction_v1) => transaction_v1.gas_price_tolerance(),
+            _Transaction::Evm(_) => DEFAULT_GAS_PRICE_TOLERANCE,
         }
     }
 
     #[cfg_attr(feature = "js", wasm_bindgen(getter))]
-    pub fn account_hash(&self) -> AccountHash {
+    pub fn account_hash(&self) -> Option<AccountHash> {
         let initiator_addr: InitiatorAddr = self.0.initiator_addr().clone();
-        initiator_addr.account_hash().into()
+        initiator_addr.account_hash().map(Into::into)
     }
 
     /// True when the V1 target is a stored entity (`ByHash` / `ByName`), or the Deploy session is.
@@ -627,6 +639,7 @@ impl Transaction {
                 }
                 _ => false,
             },
+            _Transaction::Evm(_) => false,
         }
     }
 
@@ -645,6 +658,7 @@ impl Transaction {
                 }
                 _ => false,
             },
+            _Transaction::Evm(_) => false,
         }
     }
 
@@ -663,6 +677,7 @@ impl Transaction {
                 }
                 _ => false,
             },
+            _Transaction::Evm(_) => false,
         }
     }
 
@@ -679,6 +694,7 @@ impl Transaction {
                 },
                 _ => None,
             },
+            _Transaction::Evm(_) => None,
         }
     }
 
@@ -715,6 +731,7 @@ impl Transaction {
                         error: format!("{err:?}"),
                     })
                 }),
+            _Transaction::Evm(_) => Err(Box::new(SdkError::UnexpectedTransactionArgsVariant)),
         }
     }
 
@@ -759,6 +776,7 @@ impl Transaction {
                     index: TARGET_MAP_KEY,
                     error: format!("{err:?}"),
                 })?),
+            _Transaction::Evm(_) => unimplemented!("target not implemented for evm!"),
         }
     }
 
@@ -874,6 +892,7 @@ impl Transaction {
             _Transaction::V1(transaction_v1) => transaction_v1
                 .deserialize_field::<TransactionEntryPoint>(ENTRY_POINT_MAP_KEY)
                 .unwrap_or(TransactionEntryPoint::Call),
+            _Transaction::Evm(_) => TransactionEntryPoint::Call,
         }
     }
 
@@ -884,6 +903,9 @@ impl Transaction {
                 unimplemented!("pricing_mode not implemented in deploy!")
             }
             _Transaction::V1(transaction_v1) => transaction_v1.pricing_mode().clone(),
+            _Transaction::Evm(_) => {
+                unimplemented!("pricing_mode not implemented for evm!")
+            }
         }
     }
 
@@ -1000,6 +1022,10 @@ impl Transaction {
                         _TransferTarget::AccountHash(account_hash)
                     } else if let Ok(uref) = target_arg.clone().into_t::<_URef>() {
                         _TransferTarget::URef(uref)
+                    } else if let Ok(evm_address) =
+                        target_arg.clone().into_t::<casper_types::evm::Address>()
+                    {
+                        _TransferTarget::EvmAddress(evm_address)
                     } else {
                         unimplemented!("unimplemented target: {:?}", target_arg);
                     };

@@ -24,7 +24,7 @@ Inventory: [TOOLS.md](TOOLS.md). Patterns: [PATTERNS.md](PATTERNS.md). Client sa
 | **HTTP (Docker)** | `make mcp-http` | `http://127.0.0.1:5790/mcp` |
 | **HTTP (host)** | `make run-mcp-http` | same URL |
 | **Hosted** | webclient with MCP on | `https://casper-webclient.interchouette.net/mcp` |
-| **stdio (Docker)** | Hub image in [mcp.json.example](mcp.json.example) | `:dev` (tip) / `:latest` = stable (e.g. `2.2.2`) |
+| **stdio (Docker)** | Hub image in [mcp.json.example](mcp.json.example) | `:dev` (tip) / `:latest` = stable (e.g. `2.2.4`) |
 | **stdio (host)** | `make run-mcp` | cargo debug |
 
 ```bash
@@ -96,7 +96,7 @@ Complex inputs use JSON strings — see [TOOLS.md](TOOLS.md) and `tools/params.r
 
 ## MCP client config
 
-Hub tags: **`dev`** (tip), **`latest`** = current stable semver (e.g. **`2.2.2`**). GitHub Pre-release **`dev-preview`** is overwritten after green `nightly-test` and attaches tip Electron (exe / AppImage / snap), the MCP linux binary, and the Casperatatui linux binary (not Latest).
+Hub tags: **`dev`** (tip), **`latest`** = current stable semver (e.g. **`2.2.4`**). GitHub Pre-release **`dev-preview`** is overwritten after green `nightly-test` and attaches tip Electron (exe / AppImage / snap), the MCP linux binary, and the Casperatatui linux binary (not Latest).
 
 | Server name (example)       | Mode  | Backing                                                       |
 | --------------------------- | ----- | ------------------------------------------------------------- |
