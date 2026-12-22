@@ -358,17 +358,18 @@
 <a href=#358 id=358 data-nosnippet>358</a>
 <a href=#359 id=359 data-nosnippet>359</a>        <span class="kw">let </span>session_params = SessionStrParams::default();
 <a href=#360 id=360 data-nosnippet>360</a>        <span class="kw">let </span><span class="kw-2">mut </span>args = RuntimeArgs::new();
-<a href=#361 id=361 data-nosnippet>361</a>        args.insert_cl_value(<span class="string">"message"</span>, CLValue::from_t(<span class="string">"hi"</span>.to_string()).unwrap());
-<a href=#362 id=362 data-nosnippet>362</a>        session_params.set_session_args(<span class="kw-2">&amp;</span>args);
-<a href=#363 id=363 data-nosnippet>363</a>
-<a href=#364 id=364 data-nosnippet>364</a>        <span class="kw">let </span>json = session_params.session_args_json().unwrap();
-<a href=#365 id=365 data-nosnippet>365</a>        <span class="kw">let </span>parsed: Vec&lt;serde_json::Value&gt; = serde_json::from_str(<span class="kw-2">&amp;</span>json).unwrap();
-<a href=#366 id=366 data-nosnippet>366</a>        <span class="macro">assert_eq!</span>(parsed.len(), <span class="number">1</span>);
-<a href=#367 id=367 data-nosnippet>367</a>        <span class="macro">assert_eq!</span>(parsed[<span class="number">0</span>][<span class="string">"name"</span>], <span class="string">"message"</span>);
-<a href=#368 id=368 data-nosnippet>368</a>
-<a href=#369 id=369 data-nosnippet>369</a>        <span class="kw">let </span>client = session_str_params_to_casper_client(<span class="kw-2">&amp;</span>session_params);
-<a href=#370 id=370 data-nosnippet>370</a>        <span class="kw">let </span>debug = <span class="macro">format!</span>(<span class="string">"{client:?}"</span>);
-<a href=#371 id=371 data-nosnippet>371</a>        <span class="macro">assert!</span>(debug.contains(<span class="string">"session_args_json"</span>));
-<a href=#372 id=372 data-nosnippet>372</a>    }
-<a href=#373 id=373 data-nosnippet>373</a>}
+<a href=#361 id=361 data-nosnippet>361</a>        args.insert_cl_value(<span class="string">"message"</span>, CLValue::from_t(<span class="string">"hi"</span>.to_string()).unwrap())
+<a href=#362 id=362 data-nosnippet>362</a>            .unwrap();
+<a href=#363 id=363 data-nosnippet>363</a>        session_params.set_session_args(<span class="kw-2">&amp;</span>args);
+<a href=#364 id=364 data-nosnippet>364</a>
+<a href=#365 id=365 data-nosnippet>365</a>        <span class="kw">let </span>json = session_params.session_args_json().unwrap();
+<a href=#366 id=366 data-nosnippet>366</a>        <span class="kw">let </span>parsed: Vec&lt;serde_json::Value&gt; = serde_json::from_str(<span class="kw-2">&amp;</span>json).unwrap();
+<a href=#367 id=367 data-nosnippet>367</a>        <span class="macro">assert_eq!</span>(parsed.len(), <span class="number">1</span>);
+<a href=#368 id=368 data-nosnippet>368</a>        <span class="macro">assert_eq!</span>(parsed[<span class="number">0</span>][<span class="string">"name"</span>], <span class="string">"message"</span>);
+<a href=#369 id=369 data-nosnippet>369</a>
+<a href=#370 id=370 data-nosnippet>370</a>        <span class="kw">let </span>client = session_str_params_to_casper_client(<span class="kw-2">&amp;</span>session_params);
+<a href=#371 id=371 data-nosnippet>371</a>        <span class="kw">let </span>debug = <span class="macro">format!</span>(<span class="string">"{client:?}"</span>);
+<a href=#372 id=372 data-nosnippet>372</a>        <span class="macro">assert!</span>(debug.contains(<span class="string">"session_args_json"</span>));
+<a href=#373 id=373 data-nosnippet>373</a>    }
+<a href=#374 id=374 data-nosnippet>374</a>}
 </code></pre></div></section></main></body></html>

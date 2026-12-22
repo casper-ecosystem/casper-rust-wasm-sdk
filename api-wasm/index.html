@@ -8,7 +8,7 @@
 <div class="col-content">
 <div class="tsd-page-title">
 <h1>api-wasm</h1></div>
-<div class="tsd-panel tsd-typography"><h1 id="casper-rustwasm-sdk-222" class="tsd-anchor-link">Casper Rust/Wasm SDK 2.2.2<a href="#casper-rustwasm-sdk-222" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h1>
+<div class="tsd-panel tsd-typography"><h1 id="casper-rustwasm-sdk-224" class="tsd-anchor-link">Casper Rust/Wasm SDK 2.2.4<a href="#casper-rustwasm-sdk-224" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h1>
 <p>The Rust/Wasm SDK allows developers and users to interact with the Casper Blockchain using Rust, TypeScript, or Python. It provides a way to embed the <a href="https://github.com/casper-ecosystem/casper-client-rs">casper-client-rs</a> into another application without the CLI interface. The SDK exposes a list of types and methods from a subset of the Casper client.</p>
 <p>You can use the Casper Rust/Wasm SDK in these ways:</p>
 <ul>
@@ -29,12 +29,12 @@
 <h2 id="mcp" class="tsd-anchor-link">MCP<a href="#mcp" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
 <p>The workspace package <a href="media/mcp"><code>mcp/</code></a> (<code>casper-rust-wasm-sdk-mcp</code>) exposes the native Rust SDK as <a href="https://modelcontextprotocol.io/">MCP</a> tools for Cursor and other agents.</p>
 <ul>
-<li><strong>Cursor/agents (slim Hub):</strong> <code>interchouette/casper-rust-wasm-sdk-mcp</code> — <code>:dev</code> (tip) / <code>:latest</code> = <code>:2.2.2</code> (stable)</li>
+<li><strong>Cursor/agents (slim Hub):</strong> <code>interchouette/casper-rust-wasm-sdk-mcp</code> — <code>:dev</code> (tip) / <code>:latest</code> = <code>:2.2.4</code> (stable)</li>
 <li><strong>Hosted SPA:</strong> <a href="https://casper-webclient.interchouette.net/mcp">https://casper-webclient.interchouette.net/mcp</a> (<code>casper-webclient</code> embeds the same binary, <code>ENABLE_MCP=1</code>)</li>
 <li><strong>Local Docker:</strong> <code>make mcp-http</code> → <a href="http://127.0.0.1:5790/mcp">http://127.0.0.1:5790/mcp</a></li>
 <li><strong>Host HTTP:</strong> <code>make run-mcp-http</code> → <a href="http://127.0.0.1:5790/mcp">http://127.0.0.1:5790/mcp</a></li>
 <li><strong>stdio:</strong> <code>interchouette/casper-rust-wasm-sdk-mcp:dev</code> (see <a href="media/mcp.json.example"><code>mcp/mcp.json.example</code></a>)</li>
-<li><strong>GitHub Releases:</strong> Latest = node-aligned semver (<code>v2.2.2</code>); tip desktop cut = Pre-release <a href="https://github.com/casper-ecosystem/casper-rust-wasm-sdk/releases"><code>dev-preview</code></a> (overwritten after green nightly)</li>
+<li><strong>GitHub Releases:</strong> Latest = node-aligned semver (<code>v2.2.4</code>); tip desktop cut = Pre-release <a href="https://github.com/casper-ecosystem/casper-rust-wasm-sdk/releases"><code>dev-preview</code></a> (overwritten after green nightly)</li>
 </ul>
 <pre><code class="bash"><span class="hl-0">make</span><span class="hl-1"> </span><span class="hl-2">run-mcp</span><span class="hl-1">      </span><span class="hl-3"># stdio (host cargo)</span><br/><span class="hl-0">make</span><span class="hl-1"> </span><span class="hl-2">run-mcp-http</span><span class="hl-1"> </span><span class="hl-3"># HTTP on 127.0.0.1:5790</span><br/><span class="hl-0">make</span><span class="hl-1"> </span><span class="hl-2">mcp-http</span><span class="hl-1">     </span><span class="hl-3"># slim image → http://127.0.0.1:5790/mcp</span><br/><span class="hl-0">make</span><span class="hl-1"> </span><span class="hl-2">mcp-test</span><br/><span class="hl-0">make</span><span class="hl-1"> </span><span class="hl-2">mcp-test-live</span><span class="hl-1">  </span><span class="hl-3"># against a live local node</span>
 </code><button type="button">Copy</button></pre>
@@ -48,7 +48,7 @@
 <blockquote>
 <p>Cargo.toml</p>
 </blockquote>
-<pre><code class="toml"><span class="hl-4">casper-rust-wasm-sdk</span><span class="hl-1"> = { </span><span class="hl-4">version</span><span class="hl-1"> = </span><span class="hl-2">&quot;2.2.2&quot;</span><span class="hl-1">, </span><span class="hl-4">git</span><span class="hl-1"> = </span><span class="hl-2">&quot;https://github.com/casper-ecosystem/casper-rust-wasm-sdk.git&quot;</span><span class="hl-1">, </span><span class="hl-4">branch</span><span class="hl-1"> = </span><span class="hl-2">&quot;dev&quot;</span><span class="hl-1"> }</span>
+<pre><code class="toml"><span class="hl-4">casper-rust-wasm-sdk</span><span class="hl-1"> = { </span><span class="hl-4">version</span><span class="hl-1"> = </span><span class="hl-2">&quot;2.2.4&quot;</span><span class="hl-1">, </span><span class="hl-4">git</span><span class="hl-1"> = </span><span class="hl-2">&quot;https://github.com/casper-ecosystem/casper-rust-wasm-sdk.git&quot;</span><span class="hl-1">, </span><span class="hl-4">branch</span><span class="hl-1"> = </span><span class="hl-2">&quot;dev&quot;</span><span class="hl-1"> }</span>
 </code><button type="button">Copy</button></pre>
 
 <h2 id="usage" class="tsd-anchor-link">Usage<a href="#usage" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
@@ -911,7 +911,7 @@ Two ways to sign a transaction, either signTransaction</p>
 <div class="tsd-theme-toggle"><label class="settings-label" for="tsd-theme">Theme</label><select id="tsd-theme"><option value="os">OS</option><option value="light">Light</option><option value="dark">Dark</option></select></div></div></details></div>
 <details open class="tsd-accordion tsd-page-navigation"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="assets/icons.svg#icon-chevronDown"></use></svg>
 <h3>On This Page</h3></summary>
-<div class="tsd-accordion-details"><a href="#casper-rustwasm-sdk-222"><span>Casper <wbr/>Rust/<wbr/>Wasm <wbr/>SDK 2.2.2</span></a>
+<div class="tsd-accordion-details"><a href="#casper-rustwasm-sdk-224"><span>Casper <wbr/>Rust/<wbr/>Wasm <wbr/>SDK 2.2.4</span></a>
 <ul>
 <li><a href="#try-the-wasm-webclient"><span>Try the <wbr/>Wasm webclient</span></a></li>
 <li><a href="#mcp"><span>MCP</span></a></li>
