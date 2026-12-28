@@ -40,12 +40,11 @@ RUN npm install -g npm@latest
 COPY ./examples/frontend/angular .
 COPY pkg pkg
 
-RUN rm -rf node_modules package-lock.json
-# Until pkg is on npm: install from workspace-local copy
-RUN sed -i 's|\"casper-rust-wasm-sdk\": \"file:\(\.\.\/\)\+pkg\"|\"casper-rust-wasm-sdk\": \"file:pkg\"|' package.json
+# Until pkg is on npm: rewrite the workspace-relative SDK path for this image layout.
+RUN sed -i 's|\"casper-rust-wasm-sdk\": \"file:\(\.\.\/\)\+pkg\"|\"casper-rust-wasm-sdk\": \"file:pkg\"|' package.json \
+    && sed -i 's|\.\./\.\./\.\./pkg|pkg|g' package-lock.json
 
-RUN npm install --include=dev --ignore-scripts --verbose \
-    && npm update --include=dev
+RUN npm ci --include=dev --ignore-scripts --verbose
 
 RUN npm run build -- --configuration=$BUILD_CONFIGURATION --verbose
 
